@@ -6,7 +6,7 @@
   },
   "id": "s4mathy.ralsei-companion",
   "name": "Ralsei Companion",
-  "version": "v1.0.0",
+  "version": "v1.1.0",
   "developer": "s4mathy",
   "description": "Your Dark World Friend. Ralsei te acompana en tus intentos (mod de fan, no oficial).",
   "links": {
@@ -15,7 +15,8 @@
   "resources": {
     "files": [
       "resources/*.png",
-      "resources/*.txt"
+      "resources/*.txt",
+      "resources/*.wav"
     ]
   },
   "settings": {
@@ -106,7 +107,7 @@
     },
     "sonidos": {
       "type": "bool",
-      "name": "Efectos de sonido",
+      "name": "Sonido al hablar",
       "default": true
     },
     "t3": {

@@ -254,3 +254,21 @@ Ya conozco tu forma de jugar.
 [nivel5]
 ¡Mejores compañeros!
 Contigo, ningún Dark World asusta.
+
+[molesto_enfadado]
+Oye... ya son muchos toques.
+¿Puedes parar un poquito?
+Hmm... me estás molestando.
+E-Eso ya no hace cosquillas.
+
+[molesto_enojado]
+¡Ya basta, por favor!
+¡Deja de picarme!
+¡Grrr...! ¡Me despeinas!
+¡Toca el nivel, no a mí!
+
+[molesto_furioso]
+¡¡YA ES SUFICIENTE!!
+¡¡NO SOY UN BOTÓN!!
+¡¡MI SOMBRERO!!
+...Voy a respirar profundamente.

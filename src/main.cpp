@@ -126,6 +126,8 @@ class Ralsei : public CCNode, public CCTouchDelegate {
     float m_gesto = 8.f;      // proximo gesto en silencio
     float m_presionado = -1.f;
     int m_intentos = 0;
+    int m_seguidos = 0;       // toques seguidos
+    float m_sinToque = 99.f;  // segundos desde el ultimo toque
     int m_muertesSeguidas = 0;
     int m_ultimoPct = -100;
     bool m_enPausa = false;
@@ -294,8 +296,17 @@ class Ralsei : public CCNode, public CCTouchDelegate {
     void tocar() {
         auto total = Mod::get()->getSavedValue<int64_t>("toques", 0) + 1;
         Mod::get()->setSavedValue<int64_t>("toques", total);
-        if (m_reloj > 2.f) this->sumar(1);
+        // muchos toques seguidos lo molestan
+        m_seguidos = m_sinToque < 3.f ? m_seguidos + 1 : 1;
+        m_sinToque = 0.f;
+        bool molesto = m_seguidos >= 5;
+        if (!molesto && m_reloj > 2.f) this->sumar(1);
         m_reloj = 0.f;
+        if (molesto) {
+            char const* cara = m_seguidos >= 12 ? "furioso" : m_seguidos >= 8 ? "enojado" : "enfadado";
+            this->decir(cara, frase(std::string("molesto_") + cara), Gesto::Temblor);
+            return;
+        }
         if (total % 25 == 0) {
             this->decir("conmovido", frase("muchos_toques"), Gesto::Salto);
             return;
@@ -417,6 +428,7 @@ class Ralsei : public CCNode, public CCTouchDelegate {
         }
 
         m_quieto += dt;
+        m_sinToque += dt;
         if (!nivel && m_quieto > 90.f) {
             m_quieto = 0.f;
             m_reloj = 0.f;
@@ -476,8 +488,9 @@ public:
         m_fondo->setContentSize({170.f, std::max(44.f, alto + 16.f)});
         m_globo->setVisible(true);
         this->gesto(g);
-        if (opcion("sonidos") && !(PlayLayer::get() && !m_enPausa)) {
-            FMODAudioEngine::sharedEngine()->playEffect("counter003.ogg");
+        if (opcion("sonidos")) {
+            auto voz = (Mod::get()->getResourcesDir() / "voz.wav").string();
+            FMODAudioEngine::sharedEngine()->playEffect(voz.c_str());
         }
         this->stopAllActions();
         this->runAction(CCSequence::create(
