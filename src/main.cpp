@@ -51,7 +51,7 @@ struct Seccion {
 
 static std::map<std::string, Seccion> s_dialogos;
 
-static void leerDialogos(std::filesystem::path const& ruta) {
+static void leerDialogos(asp::fs::Path const& ruta) {
     auto texto = utils::file::readString(ruta);
     if (!texto) return;
     std::istringstream entrada(texto.unwrap());
@@ -258,8 +258,7 @@ class Ralsei : public CCNode, public CCTouchDelegate {
     // Parpadeo real si existe <expresion>-parpadeo.png
     void parpadear(float) {
         if (!this->isVisible() || !opcion("animaciones")) return;
-        std::error_code ec;
-        if (std::filesystem::exists(Mod::get()->getResourcesDir() / (m_cara + "-parpadeo.png"), ec)
+        if ((Mod::get()->getResourcesDir() / (m_cara + "-parpadeo.png")).exists()
             && this->cargar(m_cara + "-parpadeo")) {
             this->scheduleOnce(schedule_selector(Ralsei::finParpadeo), 0.12f);
         }
@@ -585,9 +584,9 @@ class $modify(MenuLayer) {
 };
 
 class $modify(PlayLayer) {
-    bool init(GJGameLevel* level, bool useReplay, bool dontCreateObjects) {
+    bool init(GJGameLevel* level, bool dontCreateObjects) {
         if (Ralsei::s_yo) Ralsei::s_yo->nuevoNivel();
-        return PlayLayer::init(level, useReplay, dontCreateObjects);
+        return PlayLayer::init(level, dontCreateObjects);
     }
 
     void destroyPlayer(PlayerObject* player, GameObject* object) {
