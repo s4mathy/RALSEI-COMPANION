@@ -1,0 +1,216 @@
+{
+  "geode": "6.2.0",
+  "gd": {
+    "win": "2.2091",
+    "android": "2.2091"
+  },
+  "id": "s4mathy.ralsei-companion",
+  "name": "Ralsei Companion",
+  "version": "v1.0.0",
+  "developer": "s4mathy",
+  "description": "Your Dark World Friend. Ralsei te acompana en tus intentos (mod de fan, no oficial).",
+  "links": {
+    "source": "https://github.com/s4mathy/RALSEI-COMPANION"
+  },
+  "resources": {
+    "files": [
+      "resources/*.png",
+      "resources/*.txt"
+    ]
+  },
+  "settings": {
+    "t1": {
+      "type": "title",
+      "name": "RALSEI COMPANION"
+    },
+    "activado": {
+      "type": "bool",
+      "name": "Activar a Ralsei",
+      "default": true
+    },
+    "alto": {
+      "type": "int",
+      "name": "Tamano",
+      "default": 80,
+      "min": 30,
+      "max": 160,
+      "control": {
+        "slider": true
+      }
+    },
+    "opacidad": {
+      "type": "int",
+      "name": "Opacidad en niveles (%)",
+      "default": 85,
+      "min": 20,
+      "max": 100,
+      "control": {
+        "slider": true
+      }
+    },
+    "posicion": {
+      "type": "string",
+      "name": "Posicion",
+      "default": "abajo-izquierda",
+      "one-of": [
+        "abajo-izquierda",
+        "abajo-derecha",
+        "arriba-izquierda",
+        "arriba-derecha"
+      ]
+    },
+    "en-menus": {
+      "type": "bool",
+      "name": "En menus y editor",
+      "default": true
+    },
+    "t2": {
+      "type": "title",
+      "name": "Dialogos y efectos"
+    },
+    "intervalo": {
+      "type": "int",
+      "name": "Segundos entre frases",
+      "default": 20,
+      "min": 5,
+      "max": 180,
+      "control": {
+        "slider": true
+      }
+    },
+    "duracion": {
+      "type": "int",
+      "name": "Duracion del mensaje (s)",
+      "default": 3,
+      "min": 1,
+      "max": 10,
+      "control": {
+        "slider": true
+      }
+    },
+    "en-intentos": {
+      "type": "bool",
+      "name": "Dialogos durante los intentos",
+      "default": true
+    },
+    "interacciones": {
+      "type": "bool",
+      "name": "Interacciones al tocarlo",
+      "default": true,
+      "description": "Toque: habla. Mantener (menus o pausa): ACT / MERCY."
+    },
+    "animaciones": {
+      "type": "bool",
+      "name": "Animaciones",
+      "default": true
+    },
+    "sonidos": {
+      "type": "bool",
+      "name": "Efectos de sonido",
+      "default": true
+    },
+    "t3": {
+      "type": "title",
+      "name": "Deltarune"
+    },
+    "soul-mode": {
+      "type": "bool",
+      "name": "SOUL MODE",
+      "default": true
+    },
+    "dark-world": {
+      "type": "bool",
+      "name": "DARK WORLD",
+      "default": false
+    },
+    "weird-route": {
+      "type": "bool",
+      "name": "WEIRD ROUTE",
+      "default": false
+    },
+    "t4": {
+      "type": "title",
+      "name": "Expresiones disponibles"
+    },
+    "exp-feliz": {
+      "type": "bool",
+      "name": "Feliz",
+      "default": true
+    },
+    "exp-triste": {
+      "type": "bool",
+      "name": "Triste",
+      "default": true
+    },
+    "exp-sorprendido": {
+      "type": "bool",
+      "name": "Sorprendido",
+      "default": true
+    },
+    "exp-enojado": {
+      "type": "bool",
+      "name": "Enojado",
+      "default": true
+    },
+    "exp-dormilon": {
+      "type": "bool",
+      "name": "Dormilon",
+      "default": true
+    },
+    "exp-avergonzado": {
+      "type": "bool",
+      "name": "Avergonzado",
+      "default": true
+    },
+    "exp-decidido": {
+      "type": "bool",
+      "name": "Decidido",
+      "default": true
+    },
+    "exp-decepcionado": {
+      "type": "bool",
+      "name": "Decepcionado",
+      "default": true
+    },
+    "exp-furioso": {
+      "type": "bool",
+      "name": "Furioso",
+      "default": true
+    },
+    "exp-alegre": {
+      "type": "bool",
+      "name": "Celebrando",
+      "default": true
+    },
+    "exp-preocupado": {
+      "type": "bool",
+      "name": "Preocupado",
+      "default": true
+    },
+    "exp-timido": {
+      "type": "bool",
+      "name": "Timido",
+      "default": true
+    },
+    "exp-enfadado": {
+      "type": "bool",
+      "name": "Enfadado suave",
+      "default": true
+    },
+    "exp-confiado": {
+      "type": "bool",
+      "name": "Confiado",
+      "default": true
+    },
+    "exp-conmovido": {
+      "type": "bool",
+      "name": "Conmovido",
+      "default": true
+    },
+    "exp-especial": {
+      "type": "bool",
+      "name": "Especial",
+      "default": true
+    }
+  }
+}

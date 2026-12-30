@@ -1,0 +1,38 @@
+name: Compilar mod
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        config:
+          - { name: Windows, os: windows-latest }
+          - { name: Android32, os: ubuntu-latest, target: Android32 }
+          - { name: Android64, os: ubuntu-latest, target: Android64 }
+    name: ${{ matrix.config.name }}
+    runs-on: ${{ matrix.config.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: geode-sdk/build-geode-mod@main
+        with:
+          combine: true
+          target: ${{ matrix.config.target }}
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: geode-sdk/build-geode-mod/combine@main
+        id: combine
+      - name: Publicar release
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SALIDA: ${{ steps.combine.outputs.build-output }}
+        run: |
+          V=$(jq -r .version mod.json)
+          gh release view "$V" && exit 0
+          gh release create "$V" "$SALIDA"/*.geode --target "$GITHUB_SHA" \
+            --title "Ralsei Companion $V" --notes-file changelog.md

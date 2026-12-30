@@ -1,0 +1,256 @@
+# RALSEI COMPANION - dialogos
+# Formato: [seccion] y una frase por linea (max. ~60 letras).
+# Para agregar las tuyas sin recompilar: crea dialogos.txt en la carpeta de config del mod.
+
+[feliz]
+¡Tú puedes hacerlo!
+¡Vamos, vamos!
+¡Hoy es un buen día para ganar!
+¡Me encanta tu determinación!
+¡Jeje! ¡Estoy orgulloso de ti!
+¡Ese intento promete!
+¡Vamos a conseguirlo!
+¡No puedo esperar a verte ganar!
+
+[triste]
+Oh... no salió como esperábamos.
+No te preocupes, todavía podemos intentarlo.
+Espero que no estés desanimado...
+Todos cometemos errores.
+¿Quieres intentarlo una vez más?
+No tienes que conseguirlo a la primera.
+¡Yo seguiré apoyándote!
+Quizás la próxima sea la buena...
+
+[sorprendido]
+¡¿QUÉ?!
+¡Eso fue inesperado!
+¡No me lo esperaba!
+¡Vaya reflejos!
+¡¿Cómo has hecho eso?!
+¡OH POR DIOS!
+¡Eso estuvo increíble!
+¡Casi me das un susto!
+
+[enojado]
+¡Ese obstáculo estaba en todas partes!
+¡Eso no fue justo!
+¡Grrr...!
+¡Podemos vencer este nivel!
+¡Esta vez no se nos escapa!
+¡Otra vez ese mismo obstáculo!
+¡No pienso rendirme!
+¡Ese nivel me está poniendo nervioso!
+
+[dormilon]
+Zzz... ¿Ya ganamos?
+Un intento más...
+Tengo un poquito de sueño...
+¿Podemos descansar después?
+Zzz... buena suerte...
+¿Cuánto tiempo llevamos aquí?
+Creo que necesito café...
+Cinco minutitos más...
+
+[avergonzado]
+E-Esto es un poco vergonzoso...
+¡N-No me mires así!
+Jejeje...
+¡Oh, gracias!
+M-Me alegra estar aquí...
+¡No esperaba ese cumplido!
+¡A-Ah! ¡Qué vergüenza!
+Jeje... eres muy amable.
+
+[decidido]
+¡No vamos a rendirnos!
+¡Concéntrate!
+¡Este intento será diferente!
+¡Podemos conseguirlo!
+¡Hasta el final!
+¡Un último esfuerzo!
+¡No hay obstáculo imposible!
+¡Vamos a demostrarlo!
+
+[decepcionado]
+Estuvimos tan cerca...
+Oh... qué pena.
+No pasa nada, de verdad.
+La próxima será mejor.
+¡El 99% cuenta como progreso!
+¡No puedo creerlo!
+Bueno... al menos avanzamos.
+¡No perdamos la esperanza!
+
+[furioso]
+¡¡¿OTRA VEZ?!!
+¡ESTE NIVEL ES IMPOSIBLE!
+¡NO PUEDE SER!
+¡Necesitamos un descanso!
+¡Voy a respirar profundamente!
+¡¿POR QUÉ SIEMPRE PASA ESO?!
+¡ESTUVIMOS TAN CERCA!
+...Necesito calmarme.
+
+[alegre]
+¡¡LO CONSEGUISTE!!
+¡SÍÍÍÍ!
+¡Sabía que lo lograrías!
+¡Tenemos que celebrarlo!
+¡Eres increíble!
+¡LO HICIMOS!
+¡Estoy muy orgulloso de ti!
+¡Este momento es maravilloso!
+
+[preocupado]
+¿Estás bien?
+¡Ten cuidado con esa parte!
+No quiero que te desanimes.
+¿Necesitas ayuda?
+Estoy aquí contigo.
+¿Te encuentras bien?
+Espero que no estés frustrado.
+¡Tómate tu tiempo!
+
+[timido]
+H-hola...
+¿Puedo acompañarte?
+Eres bastante bueno...
+¡T-Tú puedes!
+Jeje...
+¿Puedo decirte algo?
+¡Me gusta jugar contigo!
+Eres un buen compañero...
+
+[enfadado]
+Hmm...
+No me gusta ese obstáculo.
+¡Eso fue molesto!
+Bueno... otra oportunidad.
+¡Qué nivel tan complicado!
+No estoy muy contento...
+Quizás deberíamos practicar.
+¡Podemos hacerlo mejor!
+
+[confiado]
+Todo está bajo control.
+Tranquilo, tenemos tiempo.
+Confío en ti.
+Disfrutemos del intento.
+No hay necesidad de apresurarse.
+¡Todo saldrá bien!
+Estoy seguro de que puedes.
+Tómate tu tiempo.
+
+[conmovido]
+¡Eso fue precioso!
+¡Me has emocionado!
+¡Gracias por jugar conmigo!
+¡No olvidaré este momento!
+¡Estoy muy feliz!
+¡Esto significa mucho para mí!
+¡Qué bonito!
+¡Me alegra estar aquí contigo!
+
+[especial]
+¿Has encontrado algo extraño por aquí?
+Creo que alguien nos está observando...
+Jeje... tengo un secreto.
+¿Quieres descubrir algo interesante?
+...No deberías estar aquí.
+¿Has oído hablar de Gaster?
+Creo que este nivel esconde algo...
+Shhh... no se lo cuentes a nadie.
+
+[toque]
+¡Oh! ¿Necesitas algo?
+Jeje, ¿te aburres?
+¡Estoy aquí para apoyarte!
+¡Eso hace cosquillas!
+¿Querías llamar mi atención?
+¡Hola otra vez!
+¡Jeje! ¡Qué divertido!
+¿Puedo ayudarte en algo?
+
+[muchos_toques]
+¡Ya me has tocado un montón! Jeje.
+Creo que te caigo bien...
+¡Me estás despeinando!
+Jeje, guardaré esto como un recuerdo.
+
+[muerte_1]
+¡Oh! ¡Eso fue rápido! Jeje...
+
+[muerte_50]
+¡Vamos! ¡Ya llevamos bastante!
+
+[muerte_90]
+¡¡ESTABAS MUY CERCA!!
+
+[muerte_99]
+...No puede ser.
+
+[muchos_intentos]
+Creo que llevamos bastante tiempo aquí...
+
+[esperando]
+¿Estás esperando algo?
+
+[pausa]
+¡Tómate tu tiempo!
+
+[reanudar]
+¡Bienvenido de vuelta!
+
+[completar]
+¡¡LO CONSEGUISTE!! ¡SABÍA QUE PODÍAS HACERLO!
+
+[completar_dificil]
+¡NO PUEDO CREERLO! ¡LO CONSEGUISTE!
+
+[abandonar]
+¿Nos vamos a otro nivel?
+
+[regreso]
+¡Cuánto tiempo sin verte!
+
+[lema]
+No importa cuántas veces lo intentemos... ¡lo conseguiremos juntos!
+
+[soul]
+Tu corazón brilla con fuerza.
+Cuida bien tu SOUL.
+¡Tu corazón no se rinde!
+
+[act]
+¡Hiciste ACT! ¿Un abrazo?
+Charlaste conmigo. ¡Me alegra!
+Me elogiaste... ¡Qué vergüenza!
+
+[mercy]
+Perdonaste al nivel. Qué amable.
+La piedad también es valentía.
+Ese pincho merece otra oportunidad.
+
+[secreto]
+¿Jevil? Dice que puede hacer cualquier cosa...
+Alguien quiere venderte un [BIG SHOT]...
+¿Seguimos por este camino...?
+El ángel... No, olvídalo.
+¿De quién es la voz que elige?
+
+[nivel2]
+¡Ya somos compañeros!
+Me gusta acompañarte.
+
+[nivel3]
+¡Somos amigos! ¿Verdad?
+Te preparé un pastel imaginario.
+
+[nivel4]
+Eres un gran amigo para mí.
+Ya conozco tu forma de jugar.
+
+[nivel5]
+¡Mejores compañeros!
+Contigo, ningún Dark World asusta.
