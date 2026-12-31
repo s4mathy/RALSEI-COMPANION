@@ -6,7 +6,7 @@
   },
   "id": "s4mathy.ralsei-companion",
   "name": "Ralsei Companion",
-  "version": "v1.1.0",
+  "version": "v1.2.0",
   "developer": "s4mathy",
   "description": "Your Dark World Friend. Ralsei te acompana en tus intentos (mod de fan, no oficial).",
   "links": {
@@ -109,6 +109,50 @@
       "type": "bool",
       "name": "Sonido al hablar",
       "default": true
+    },
+    "t-huevo": {
+      "type": "title",
+      "name": "Mensaje secreto"
+    },
+    "huevo": {
+      "type": "bool",
+      "name": "Activar mensaje secreto",
+      "default": true
+    },
+    "huevo-pct": {
+      "type": "int",
+      "name": "Aparece al (%)",
+      "default": 50,
+      "min": 1,
+      "max": 99,
+      "control": {
+        "slider": true
+      }
+    },
+    "huevo-texto": {
+      "type": "string",
+      "name": "Que dice Ralsei",
+      "description": "Sin tildes. Se queda hasta que acaba el intento.",
+      "default": "Tengo un secreto... confio en ti!"
+    },
+    "t-paseos": {
+      "type": "title",
+      "name": "Paseos"
+    },
+    "paseos": {
+      "type": "bool",
+      "name": "Ralsei a veces se va",
+      "default": true
+    },
+    "paseos-prob": {
+      "type": "int",
+      "name": "Probabilidad por intento (%)",
+      "default": 25,
+      "min": 1,
+      "max": 100,
+      "control": {
+        "slider": true
+      }
     },
     "t3": {
       "type": "title",

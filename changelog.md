@@ -1,3 +1,8 @@
+## v1.2.0
+- 8 frases nuevas por cada expresion
+- Mensaje secreto configurable (porcentaje y texto)
+- Ralsei a veces se va de paseo y regresa antes del final
+
 ## v1.1.0
 - Si lo tocas muchas veces seguidas se molesta (y puede ponerse furioso)
 - Sonido cada vez que habla, tambien durante los intentos

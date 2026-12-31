@@ -132,6 +132,14 @@ class Ralsei : public CCNode, public CCTouchDelegate {
     int m_ultimoPct = -100;
     bool m_enPausa = false;
     bool m_ocupado = false;   // muerto o completado
+    bool m_huevo = false;     // mensaje secreto en pantalla
+    bool m_huevoHecho = false;
+    bool m_fuera = false;     // se fue de paseo
+    int m_pctPrevio = -1;
+    float m_salidaEn = -1.f;  // segundos para irse (-1: no se va)
+    float m_vuelveEn = 0.f;
+    int m_vuelvePct = 92;
+    float m_desvio = 0.f;     // 0 en pantalla, 1 fuera
 
     static std::string ruta(std::string const& nombre) {
         return (Mod::get()->getResourcesDir() / (nombre + ".png")).string();
@@ -158,7 +166,8 @@ class Ralsei : public CCNode, public CCTouchDelegate {
         auto pantalla = CCDirector::get()->getWinSize();
         float alto = static_cast<float>(numero("alto"));
         float medio = alto / 2.f;
-        this->setPosition({derecha ? pantalla.width - medio - 6.f : medio + 6.f,
+        float fuera = m_desvio * (alto + 40.f) * (derecha ? 1.f : -1.f);
+        this->setPosition({(derecha ? pantalla.width - medio - 6.f : medio + 6.f) + fuera,
                            arriba ? pantalla.height - alto - 14.f : 10.f});
         m_globo->setPosition({(derecha ? -1.f : 1.f) * (medio + 90.f), alto * 0.6f});
         m_alma->setPosition({(derecha ? -1.f : 1.f) * (medio + 2.f), 12.f});
@@ -226,6 +235,72 @@ class Ralsei : public CCNode, public CCTouchDelegate {
                 break;
         }
         m_cuerpo->runAction(a);
+    }
+
+    void mover(float dt) {
+        float meta = m_fuera ? 1.f : 0.f;
+        if (m_desvio == meta) return;
+        float paso = opcion("animaciones") ? dt * 2.f : 1.f;
+        m_desvio = m_fuera ? std::min(meta, m_desvio + paso) : std::max(meta, m_desvio - paso);
+        this->colocar();
+    }
+
+    void programarPaseo() {
+        m_fuera = false;
+        m_salidaEn = -1.f;
+        if (opcion("paseos") && azar(100) < numero("paseos-prob")) {
+            m_salidaEn = 2.f + azar(12);
+        }
+    }
+
+    void volver(std::string const& clave) {
+        if (!m_fuera) return;
+        m_fuera = false;
+        m_salidaEn = -1.f; // una salida por intento
+        if (!clave.empty()) this->decir("feliz", frase(clave), Gesto::Saludo);
+    }
+
+    void quitarHuevo() {
+        if (!m_huevo) return;
+        m_huevo = false;
+        this->stopAllActions();
+        m_globo->setVisible(false);
+    }
+
+    // mensaje secreto y paseos, solo mientras el intento corre
+    void intento(PlayLayer* nivel, float dt) {
+        bool plataforma = nivel->m_level->isPlatformer();
+        int pct = plataforma ? 0 : nivel->getCurrentPercentInt();
+
+        if (!plataforma && opcion("huevo") && !m_huevoHecho) {
+            int meta = numero("huevo-pct");
+            if (m_pctPrevio >= 0 && m_pctPrevio < meta && pct >= meta) {
+                m_huevoHecho = true;
+                auto texto = limpiar(Mod::get()->getSettingValue<std::string>("huevo-texto"));
+                if (!texto.empty()) {
+                    this->volver("");
+                    this->decir("especial", texto, Gesto::Salto);
+                    m_huevo = true;
+                    this->stopAllActions(); // no se borra hasta que acabe el intento
+                }
+            }
+        }
+        m_pctPrevio = pct;
+
+        if (m_fuera) {
+            m_vuelveEn -= dt;
+            if (!plataforma && pct >= m_vuelvePct) this->volver("regreso_final");
+            else if (m_vuelveEn <= 0.f) this->volver("regreso_viaje");
+        } else if (m_salidaEn > 0.f && !m_huevo) {
+            m_salidaEn -= dt;
+            if (m_salidaEn <= 0.f && pct < 80) {
+                m_fuera = true;
+                m_vuelveEn = 4.f + azar(17);  // de 4 a 20 segundos
+                m_vuelvePct = 90 + azar(6);   // y siempre antes del 90-95%
+                this->stopAllActions();
+                m_globo->setVisible(false);
+            }
+        }
     }
 
     void callar() {
@@ -371,6 +446,7 @@ class Ralsei : public CCNode, public CCTouchDelegate {
         // solo escucha: no bloquea el salto ni los botones
         CCDirector::get()->getTouchDispatcher()->addTargetedDelegate(this, -5000, false);
         this->schedule(schedule_selector(Ralsei::tic), 0.1f);
+        this->schedule(schedule_selector(Ralsei::mover));
         this->schedule(schedule_selector(Ralsei::parpadear), 3.7f);
         return true;
     }
@@ -427,6 +503,8 @@ class Ralsei : public CCNode, public CCTouchDelegate {
             this->gestoEnSilencio();
         }
 
+        if (nivel && !pausa && !m_ocupado && !nivel->m_hasCompletedLevel) this->intento(nivel, dt);
+
         m_quieto += dt;
         m_sinToque += dt;
         if (!nivel && m_quieto > 90.f) {
@@ -452,7 +530,7 @@ class Ralsei : public CCNode, public CCTouchDelegate {
 
     bool ccTouchBegan(CCTouch* toque, CCEvent*) override {
         m_quieto = 0.f;
-        if (!this->isVisible() || !opcion("interacciones")) return false;
+        if (!this->isVisible() || m_fuera || !opcion("interacciones")) return false;
         auto p = m_imagen->convertToNodeSpace(toque->getLocation());
         auto tam = m_imagen->getContentSize();
         if (!CCRect(0.f, 0.f, tam.width, tam.height).containsPoint(p)) return false;
@@ -481,6 +559,7 @@ public:
     }
 
     void decir(std::string const& cara, std::string const& texto, Gesto g) {
+        if (m_fuera || m_huevo) return;
         this->poner(cara);
         if (!opcion("activado")) return;
         m_texto->setString(texto.c_str(), true);
@@ -518,6 +597,10 @@ public:
 
     void reiniciar() {
         m_ocupado = false;
+        this->quitarHuevo();
+        m_huevoHecho = false;
+        m_pctPrevio = -1;
+        this->programarPaseo();
         if (!m_globo->isVisible()) this->poner("feliz");
     }
 
@@ -528,6 +611,8 @@ public:
         m_intentos++;
         m_muertesSeguidas = std::abs(pct - m_ultimoPct) <= 2 ? m_muertesSeguidas + 1 : 0;
         m_ultimoPct = pct;
+        this->quitarHuevo();
+        this->volver(""); // el intento acabo
         if (!opcion("activado")) return;
 
         std::string cara, clave;
@@ -561,6 +646,8 @@ public:
         m_ocupado = true;
         m_reloj = 0.f;
         this->sumar(dificil ? 15 : 5);
+        this->quitarHuevo();
+        this->volver("");
         if (!opcion("activado")) return;
         this->decir("alegre", frase(dificil ? "completar_dificil" : azar(2) ? "completar" : "alegre"), Gesto::Salto);
         if (opcion("animaciones")) {
@@ -572,6 +659,9 @@ public:
 
     void abandonar() {
         m_ocupado = false;
+        this->quitarHuevo();
+        this->volver("");
+        m_salidaEn = -1.f;
         m_enPausa = false;
         this->decir("confiado", frase("abandonar"), Gesto::Saludo);
     }

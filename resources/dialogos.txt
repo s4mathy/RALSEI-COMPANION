@@ -3,6 +3,14 @@
 # Para agregar las tuyas sin recompilar: crea dialogos.txt en la carpeta de config del mod.
 
 [feliz]
+¡Qué bien se te ve hoy!
+¡Sigue así!
+¡Ese salto fue genial!
+¡Me gusta tu ritmo!
+¡Jeje, qué emoción!
+¡Vas muy bien!
+¡Yo te echo porras!
+¡Un paso más cerca!
 ¡Tú puedes hacerlo!
 ¡Vamos, vamos!
 ¡Hoy es un buen día para ganar!
@@ -13,6 +21,14 @@
 ¡No puedo esperar a verte ganar!
 
 [triste]
+Aww... se veía tan bien.
+Yo también quería pasar esa parte.
+No te sientas mal, ¿sí?
+Te guardé un abrazo.
+A veces cuesta, y está bien.
+Sigo a tu lado.
+Lo intentaste con ganas.
+Vamos despacito esta vez.
 Oh... no salió como esperábamos.
 No te preocupes, todavía podemos intentarlo.
 Espero que no estés desanimado...
@@ -23,6 +39,14 @@ No tienes que conseguirlo a la primera.
 Quizás la próxima sea la buena...
 
 [sorprendido]
+¡¿Viste eso?!
+¡Qué rápido pasó todo!
+¡Casi se me cae el sombrero!
+¿Eso estaba ahí antes?
+¡Qué salto tan loco!
+¡Me dejaste sin palabras!
+¡Uy, qué sorpresa!
+¡Mis gafas casi se caen!
 ¡¿QUÉ?!
 ¡Eso fue inesperado!
 ¡No me lo esperaba!
@@ -33,6 +57,14 @@ Quizás la próxima sea la buena...
 ¡Casi me das un susto!
 
 [enojado]
+¡Ese pincho otra vez!
+¡Qué obstáculo tan grosero!
+¡Ya me cayó mal esa sierra!
+¡No te burles, nivel!
+¡Hmph! ¡Otra ronda!
+¡Eso estaba muy escondido!
+¡Vamos a ganarle!
+¡Ese bloque me las pagará!
 ¡Ese obstáculo estaba en todas partes!
 ¡Eso no fue justo!
 ¡Grrr...!
@@ -43,6 +75,14 @@ Quizás la próxima sea la buena...
 ¡Ese nivel me está poniendo nervioso!
 
 [dormilon]
+Zzz... pastel...
+¿Ya es de noche?
+Solo cierro un ojito...
+Despiértame al 100%...
+Ahuuum... perdón.
+Mi sombrero es buena almohada...
+Te apoyo... medio dormido...
+Soñé que ganabas...
 Zzz... ¿Ya ganamos?
 Un intento más...
 Tengo un poquito de sueño...
@@ -53,6 +93,14 @@ Creo que necesito café...
 Cinco minutitos más...
 
 [avergonzado]
+N-no sé qué decir...
+¿Lo dices en serio?
+Me pongo nervioso...
+¡Ay, mis mejillas!
+Q-qué pena contigo...
+Yo solo quería ayudar...
+No me hagas sonrojar...
+E-estoy bien, de verdad.
 E-Esto es un poco vergonzoso...
 ¡N-No me mires así!
 Jejeje...
@@ -63,6 +111,14 @@ M-Me alegra estar aquí...
 Jeje... eres muy amable.
 
 [decidido]
+¡Ahora sí va!
+¡Ojos en el camino!
+¡Respira y salta!
+¡Ni un paso atrás!
+¡Yo creo en tu SOUL!
+¡Este es el momento!
+¡Con calma y firmeza!
+¡Nada nos detiene!
 ¡No vamos a rendirnos!
 ¡Concéntrate!
 ¡Este intento será diferente!
@@ -73,6 +129,14 @@ Jeje... eres muy amable.
 ¡Vamos a demostrarlo!
 
 [decepcionado]
+Ay... justo ahí.
+Ya casi era nuestro.
+Se escapó por poquito.
+Bueno... aprendimos algo.
+Qué lástima, de verdad.
+Me había ilusionado...
+Otra será.
+No importa, sigamos.
 Estuvimos tan cerca...
 Oh... qué pena.
 No pasa nada, de verdad.
@@ -83,6 +147,14 @@ Bueno... al menos avanzamos.
 ¡No perdamos la esperanza!
 
 [furioso]
+¡¡MI PACIENCIA!!
+¡¡ESE TRIPLE PINCHO!!
+¡¡NIVEL MALVADO!!
+¡¡HASTA AQUÍ LLEGÓ!!
+¡¡QUIERO HABLAR CON EL CREADOR!!
+¡¡NO ES CHISTOSO!!
+...Contaré hasta diez.
+¡¡GRRRR!!
 ¡¡¿OTRA VEZ?!!
 ¡ESTE NIVEL ES IMPOSIBLE!
 ¡NO PUEDE SER!
@@ -93,6 +165,14 @@ Bueno... al menos avanzamos.
 ...Necesito calmarme.
 
 [alegre]
+¡¡QUÉ JUGADA!!
+¡Fiesta en el Dark World!
+¡Haré un pastel!
+¡Abrazo de victoria!
+¡Eso fue legendario!
+¡¡Somos un gran equipo!!
+¡No me lo puedo creer!
+¡Bravo, bravo!
 ¡¡LO CONSEGUISTE!!
 ¡SÍÍÍÍ!
 ¡Sabía que lo lograrías!
@@ -103,6 +183,14 @@ Bueno... al menos avanzamos.
 ¡Este momento es maravilloso!
 
 [preocupado]
+¿Tus dedos están bien?
+¿Ya tomaste agua?
+No aprietes tan fuerte...
+Parpadea un poco, ¿sí?
+Esa parte me da nervios.
+Si te cansas, paramos.
+¿Todo en orden?
+Cuidado con la nave...
 ¿Estás bien?
 ¡Ten cuidado con esa parte!
 No quiero que te desanimes.
@@ -113,6 +201,14 @@ Espero que no estés frustrado.
 ¡Tómate tu tiempo!
 
 [timido]
+Um... hola de nuevo.
+¿Te molesta si miro?
+Me quedaré calladito...
+Te hice una bufanda... casi.
+¿Somos amigos?
+No soy bueno saltando...
+Me alegra verte.
+Ánimo... digo yo.
 H-hola...
 ¿Puedo acompañarte?
 Eres bastante bueno...
@@ -123,6 +219,14 @@ Jeje...
 Eres un buen compañero...
 
 [enfadado]
+Hmph.
+Eso no me gustó.
+Qué sierra tan pesada.
+Ay, este nivel...
+Sin comentarios... bueno, uno.
+Podría ser más amable.
+Otra vez ahí, ¿eh?
+Mmm... concentración.
 Hmm...
 No me gusta ese obstáculo.
 ¡Eso fue molesto!
@@ -133,6 +237,14 @@ Quizás deberíamos practicar.
 ¡Podemos hacerlo mejor!
 
 [confiado]
+Lo tienes medido.
+Sin prisa.
+Ya te sabes el camino.
+Déjate llevar por la música.
+Esto es pan comido.
+Relaja los hombros.
+Vas a tu ritmo.
+Yo ni me preocupo.
 Todo está bajo control.
 Tranquilo, tenemos tiempo.
 Confío en ti.
@@ -143,6 +255,14 @@ Estoy seguro de que puedes.
 Tómate tu tiempo.
 
 [conmovido]
+Gracias por no rendirte.
+Has mejorado muchísimo.
+Snif... qué orgullo.
+Me haces muy feliz.
+Guardaré este recuerdo.
+Qué suerte tenerte.
+Eres muy especial.
+Mi corazón está contento.
 ¡Eso fue precioso!
 ¡Me has emocionado!
 ¡Gracias por jugar conmigo!
@@ -153,6 +273,14 @@ Tómate tu tiempo.
 ¡Me alegra estar aquí contigo!
 
 [especial]
+Las letras se ven raras hoy...
+¿Escuchaste esa puerta?
+Hay una fuente por aquí cerca...
+Alguien escribió tu nombre.
+Ese icono me resulta familiar.
+La profecía no decía esto...
+No mires detrás del nivel.
+Todavía no es el momento.
 ¿Has encontrado algo extraño por aquí?
 Creo que alguien nos está observando...
 Jeje... tengo un secreto.
@@ -272,3 +400,18 @@ E-Eso ya no hace cosquillas.
 ¡¡NO SOY UN BOTÓN!!
 ¡¡MI SOMBRERO!!
 ...Voy a respirar profundamente.
+
+[regreso_viaje]
+¡Ya volví! ¿Me extrañaste?
+Fui por un pastel. ¡Perdón!
+Se me había volado el sombrero.
+¡Aquí estoy otra vez!
+Jeje, me perdí un poquito.
+Fui a saludar a unos amigos.
+
+[regreso_final]
+¡No me iba a perder el final!
+¡Llegué justo a tiempo!
+¡Ya casi! ¡Estoy aquí!
+¡El final lo vemos juntos!
+¡Corrí para alcanzarte!
