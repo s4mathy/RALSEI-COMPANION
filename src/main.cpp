@@ -612,6 +612,7 @@ public:
         m_muertesSeguidas = std::abs(pct - m_ultimoPct) <= 2 ? m_muertesSeguidas + 1 : 0;
         m_ultimoPct = pct;
         this->quitarHuevo();
+        bool deViaje = m_fuera;
         this->volver(""); // el intento acabo
         if (!opcion("activado")) return;
 
@@ -633,12 +634,15 @@ public:
         bool especial = pct >= 90 || m_intentos % 50 == 0;
         if (m_intentos % 50 == 0) { cara = "dormilon"; clave = "muchos_intentos"; }
 
+        // murio mientras Ralsei estaba de paseo: siempre lo comenta
+        if (deViaje) { cara = "preocupado"; clave = "muerte_paseo"; g = Gesto::Saludo; especial = true; }
+
         this->poner(cara);
         this->gesto(g);
         // no habla en cada muerte para no cansar
         if (!opcion("en-intentos") || (!especial && azar(3) == 0)) return;
         std::string texto = frase(clave.empty() ? cara : clave);
-        if (pct >= 99 && !plataforma) texto = "................\n" + texto;
+        if (pct >= 99 && !plataforma && !deViaje) texto = "................\n" + texto;
         this->decir(cara, texto, g);
     }
 

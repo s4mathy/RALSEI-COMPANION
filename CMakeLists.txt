@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.21)
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
-project(RalseiCompanion VERSION 1.2.0)
+project(RalseiCompanion VERSION 1.2.1)
 add_library(${PROJECT_NAME} SHARED src/main.cpp)
 if (NOT DEFINED ENV{GEODE_SDK})
     message(FATAL_ERROR "Falta GEODE_SDK")

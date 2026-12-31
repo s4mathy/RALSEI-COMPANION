@@ -1,3 +1,6 @@
+## v1.2.1
+- Frases propias si mueres mientras Ralsei esta de paseo
+
 ## v1.2.0
 - 8 frases nuevas por cada expresion
 - Mensaje secreto configurable (porcentaje y texto)

@@ -415,3 +415,13 @@ Fui a saludar a unos amigos.
 ¡Ya casi! ¡Estoy aquí!
 ¡El final lo vemos juntos!
 ¡Corrí para alcanzarte!
+
+[muerte_paseo]
+¡Me voy un momento y pasa esto!
+¿Moriste? ¡Perdón, no estaba!
+¡No vi nada! ¿Qué pasó?
+¡Volví corriendo! ¿Estás bien?
+¡No te dejo solo otra vez!
+Ay... me perdí ese intento.
+¿Fue porque me fui? ¡Lo siento!
+¡Te prometo que ya me quedo!
