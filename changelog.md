@@ -1,3 +1,7 @@
+## v1.3.0
+- Si lo tocas demasiado, se despide y se va
+- Tiempo fuera configurable (minimo y maximo)
+
 ## v1.2.1
 - Frases propias si mueres mientras Ralsei esta de paseo
 

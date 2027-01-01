@@ -140,6 +140,8 @@ class Ralsei : public CCNode, public CCTouchDelegate {
     float m_vuelveEn = 0.f;
     int m_vuelvePct = 92;
     float m_desvio = 0.f;     // 0 en pantalla, 1 fuera
+    float m_irseEn = -1.f;    // despidiendose antes de irse enojado
+    bool m_porToque = false;  // se fue porque lo tocaron mucho
 
     static std::string ruta(std::string const& nombre) {
         return (Mod::get()->getResourcesDir() / (nombre + ".png")).string();
@@ -245,8 +247,26 @@ class Ralsei : public CCNode, public CCTouchDelegate {
         this->colocar();
     }
 
+    static float tiempoFuera() {
+        int a = numero("fuera-min"), b = numero("fuera-max");
+        if (a > b) std::swap(a, b);
+        return static_cast<float>(a + azar(b - a + 1));
+    }
+
+    void irse() {
+        m_fuera = true;
+        m_irseEn = -1.f;
+        m_salidaEn = -1.f;
+        m_vuelveEn = tiempoFuera();
+        m_vuelvePct = 90 + azar(6); // siempre vuelve antes del 90-95%
+        this->stopAllActions();
+        m_globo->setVisible(false);
+    }
+
     void programarPaseo() {
         m_fuera = false;
+        m_irseEn = -1.f;
+        m_porToque = false;
         m_salidaEn = -1.f;
         if (opcion("paseos") && azar(100) < numero("paseos-prob")) {
             m_salidaEn = 2.f + azar(12);
@@ -254,8 +274,10 @@ class Ralsei : public CCNode, public CCTouchDelegate {
     }
 
     void volver(std::string const& clave) {
+        m_irseEn = -1.f;
         if (!m_fuera) return;
         m_fuera = false;
+        m_porToque = false;
         m_salidaEn = -1.f; // una salida por intento
         if (!clave.empty()) this->decir("feliz", frase(clave), Gesto::Saludo);
     }
@@ -288,18 +310,15 @@ class Ralsei : public CCNode, public CCTouchDelegate {
         m_pctPrevio = pct;
 
         if (m_fuera) {
-            m_vuelveEn -= dt;
+            // el tiempo se cuenta en tic(); aqui solo la regla del 90%
             if (!plataforma && pct >= m_vuelvePct) this->volver("regreso_final");
-            else if (m_vuelveEn <= 0.f) this->volver("regreso_viaje");
+            else if (!m_porToque) {
+                m_vuelveEn -= dt;
+                if (m_vuelveEn <= 0.f) this->volver("regreso_viaje");
+            }
         } else if (m_salidaEn > 0.f && !m_huevo) {
             m_salidaEn -= dt;
-            if (m_salidaEn <= 0.f && pct < 80) {
-                m_fuera = true;
-                m_vuelveEn = 4.f + azar(17);  // de 4 a 20 segundos
-                m_vuelvePct = 90 + azar(6);   // y siempre antes del 90-95%
-                this->stopAllActions();
-                m_globo->setVisible(false);
-            }
+            if (m_salidaEn <= 0.f && pct < 80) this->irse();
         }
     }
 
@@ -375,6 +394,17 @@ class Ralsei : public CCNode, public CCTouchDelegate {
         m_seguidos = m_sinToque < 3.f ? m_seguidos + 1 : 1;
         m_sinToque = 0.f;
         bool molesto = m_seguidos >= 5;
+        auto juego = PlayLayer::get();
+        bool tarde = juego && !juego->m_level->isPlatformer() && juego->getCurrentPercentInt() >= 80;
+        if (opcion("irse-toques") && m_seguidos >= numero("irse-toques-num") && !tarde && !m_huevo) {
+            m_seguidos = 0;
+            m_reloj = 0.f;
+            this->decir("furioso", frase("adios_enfado"), Gesto::Temblor);
+            m_porToque = true;
+            m_irseEn = 1.8f;
+            this->stopAllActions(); // la despedida se ve hasta que sale
+            return;
+        }
         if (!molesto && m_reloj > 2.f) this->sumar(1);
         m_reloj = 0.f;
         if (molesto) {
@@ -505,6 +535,10 @@ class Ralsei : public CCNode, public CCTouchDelegate {
 
         if (nivel && !pausa && !m_ocupado && !nivel->m_hasCompletedLevel) this->intento(nivel, dt);
 
+        // se fue enojado: primero se despide, y vuelve aunque sea en menus o pausa
+        if (m_irseEn > 0.f && (m_irseEn -= dt) <= 0.f) this->irse();
+        if (m_fuera && m_porToque && (m_vuelveEn -= dt) <= 0.f) this->volver("regreso_enfado");
+
         m_quieto += dt;
         m_sinToque += dt;
         if (!nivel && m_quieto > 90.f) {
@@ -530,7 +564,7 @@ class Ralsei : public CCNode, public CCTouchDelegate {
 
     bool ccTouchBegan(CCTouch* toque, CCEvent*) override {
         m_quieto = 0.f;
-        if (!this->isVisible() || m_fuera || !opcion("interacciones")) return false;
+        if (!this->isVisible() || m_fuera || m_irseEn > 0.f || !opcion("interacciones")) return false;
         auto p = m_imagen->convertToNodeSpace(toque->getLocation());
         auto tam = m_imagen->getContentSize();
         if (!CCRect(0.f, 0.f, tam.width, tam.height).containsPoint(p)) return false;
@@ -559,7 +593,7 @@ public:
     }
 
     void decir(std::string const& cara, std::string const& texto, Gesto g) {
-        if (m_fuera || m_huevo) return;
+        if (m_fuera || m_huevo || m_irseEn > 0.f) return;
         this->poner(cara);
         if (!opcion("activado")) return;
         m_texto->setString(texto.c_str(), true);

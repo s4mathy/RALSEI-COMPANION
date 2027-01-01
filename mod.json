@@ -6,7 +6,7 @@
   },
   "id": "s4mathy.ralsei-companion",
   "name": "Ralsei Companion",
-  "version": "v1.2.1",
+  "version": "v1.3.0",
   "developer": "s4mathy",
   "description": "Your Dark World Friend. Ralsei te acompana en tus intentos (mod de fan, no oficial).",
   "links": {
@@ -150,6 +150,41 @@
       "default": 25,
       "min": 1,
       "max": 100,
+      "control": {
+        "slider": true
+      }
+    },
+    "fuera-min": {
+      "type": "int",
+      "name": "Tiempo fuera minimo (s)",
+      "default": 4,
+      "min": 1,
+      "max": 60,
+      "control": {
+        "slider": true
+      }
+    },
+    "fuera-max": {
+      "type": "int",
+      "name": "Tiempo fuera maximo (s)",
+      "default": 20,
+      "min": 1,
+      "max": 60,
+      "control": {
+        "slider": true
+      }
+    },
+    "irse-toques": {
+      "type": "bool",
+      "name": "Se va si lo tocas mucho",
+      "default": true
+    },
+    "irse-toques-num": {
+      "type": "int",
+      "name": "Toques para que se vaya",
+      "default": 15,
+      "min": 6,
+      "max": 40,
       "control": {
         "slider": true
       }

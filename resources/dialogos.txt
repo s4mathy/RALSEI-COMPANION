@@ -425,3 +425,19 @@ Fui a saludar a unos amigos.
 Ay... me perdí ese intento.
 ¿Fue porque me fui? ¡Lo siento!
 ¡Te prometo que ya me quedo!
+
+[adios_enfado]
+¡Ya está! ¡Me voy!
+¡Así no juego! ¡Adiós!
+Necesito un rato a solas...
+¡Me voy hasta que te portes bien!
+¡Mi sombrero y yo nos vamos!
+Hmph. Vuelvo cuando me calme.
+
+[regreso_enfado]
+Ya me calmé... ¿amigos?
+Volví. Pero sin picarme, ¿sí?
+Perdón por irme así...
+Te perdono. Jeje.
+Respiré hondo. Ya estoy mejor.
+¿Prometes tocarme despacito?
