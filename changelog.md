@@ -1,3 +1,6 @@
+## v1.3.1
+- Arreglo: el globo de despedida ya no se queda pegado si mueres justo ahi
+
 ## v1.3.0
 - Si lo tocas demasiado, se despide y se va
 - Tiempo fuera configurable (minimo y maximo)

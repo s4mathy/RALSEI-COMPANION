@@ -274,6 +274,10 @@ class Ralsei : public CCNode, public CCTouchDelegate {
     }
 
     void volver(std::string const& clave) {
+        if (m_irseEn > 0.f) { // despedida cancelada: quitar el globo
+            m_globo->setVisible(false);
+            m_porToque = false;
+        }
         m_irseEn = -1.f;
         if (!m_fuera) return;
         m_fuera = false;
